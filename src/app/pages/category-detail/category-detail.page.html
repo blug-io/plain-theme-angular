@@ -1,0 +1,23 @@
+    @if (category$ | async; as category) {
+      <header class="mx-auto max-w-[720px] px-6 pt-12">
+        <h1 class="text-4xl font-semibold mt-12 mb-6">{{ category.name }}</h1>
+        <p class="mb-6">{{ category.description || 'Category details' }}</p>
+      </header>
+    }
+
+    <main class="mx-auto max-w-[720px] px-6 pb-24">
+      <section>
+        @if (articles$ | async; as response) {
+          @for (article of response.results | slice:0:3; track article.uuid) {
+            <article class="mb-10">
+              <h3 class="text-xl font-medium mt-8 mb-3">
+                <a [routerLink]="['/articles', article.uuid]" class="no-underline hover:underline">{{ article.title }}</a>
+              </h3>
+              <p class="mb-6">{{ article.subtitle }}</p>
+              <p class="text-sm text-gray-500 mb-8">{{ article.published_date | date: 'mediumDate' }}</p>
+              <a [routerLink]="['/articles', article.uuid]" class="underline decoration-black decoration-wavy underline-offset-2">Read article</a>
+            </article>
+          }
+        }
+      </section>
+    </main>

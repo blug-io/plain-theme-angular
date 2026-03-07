@@ -1,0 +1,33 @@
+    <header class="mx-auto max-w-[720px] px-6 pt-12">
+      <h1 class="text-4xl font-semibold mt-12 mb-6">All Articles</h1>
+      <p class="mb-6">
+        <a routerLink="/" class="underline decoration-black decoration-wavy underline-offset-2">Back to home</a>
+      </p>
+    </header>
+
+    <main class="mx-auto max-w-[720px] px-6 pb-24">
+      <section>
+        <h2 class="text-2xl font-semibold mt-10 mb-4">Filters</h2>
+        <div class="mb-6">
+          <label class="text-sm text-gray-500 mb-8 block" for="articles-search">Search</label>
+          <input id="articles-search" type="search" placeholder="Search articles" class="w-full" />
+        </div>
+      </section>
+
+      <section>
+        @if (articles$ | async; as response) {
+          @for (article of response.results; track article.uuid) {
+            <article class="mb-10">
+              <h3 class="text-xl font-medium mt-8 mb-3">
+                <a [routerLink]="['/articles', article.uuid]" class="no-underline hover:underline">{{ article.title }}</a>
+              </h3>
+              <p class="mb-6">{{ article.subtitle || 'No summary available.' }}</p>
+              <p class="text-sm text-gray-500 mb-8">
+                {{ article.published_date | date: 'mediumDate' }} · {{ article.view_count }} views
+              </p>
+              <a [routerLink]="['/articles', article.uuid]" class="underline decoration-black decoration-wavy underline-offset-2">Read article</a>
+            </article>
+          }
+        }
+      </section>
+    </main>
