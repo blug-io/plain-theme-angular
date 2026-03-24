@@ -5,6 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import { BlugApiError, BlugClient } from '@blug-io/sdk';
+import { getBlugEnv } from './blug-env';
 import express from 'express';
 import { join } from 'node:path';
 
@@ -14,13 +15,12 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 function getBlugClient(): BlugClient {
-  const apiKey = process.env['BLUG_API_KEY'];
-  if (!apiKey) {
-    throw new Error('BLUG_API_KEY is required.');
-  }
+  const blugEnv = getBlugEnv();
 
-  const baseUrl = process.env['BLUG_API_BASE_URL'] || 'https://api.blug.io';
-  return new BlugClient({ baseUrl, apiKey });
+  return new BlugClient({
+    apiKey: blugEnv.BLUG_API_KEY,
+    baseUrl: blugEnv.BLUG_API_BASE_URL,
+  });
 }
 
 function toPage(value: string | undefined): number {
