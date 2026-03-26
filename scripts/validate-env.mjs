@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { cleanEnv, str, url } from 'envalid';
 
 cleanEnv(process.env, {
